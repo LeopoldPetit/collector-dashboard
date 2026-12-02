@@ -90,7 +90,7 @@ describe("POST /api/project/overview", () => {
   });
 
   it("returns 400 when period is missing", async () => {
-    const { period, ...body } = validBody;
+    const body = { ...validBody, period: undefined };
     const res = await request(app).post("/api/project/overview").send(body);
     expect(res.status).toBe(400);
   });

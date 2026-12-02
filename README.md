@@ -268,11 +268,11 @@ La page `/collector` affiche les métriques qualité, sécurité, tests et perfo
 
 ### Endpoints
 
-| Méthode | Route | Rôle |
-|---------|-------|------|
-| `POST` | `/api/collector/metrics` | Ingestion (header `X-Ingest-Token` requis) |
-| `GET` | `/api/collector/overview` | Dernière valeur de chaque métrique, par service |
-| `GET` | `/api/collector/history?service=&name=&limit=` | Série temporelle d'une métrique (défaut 50, max 200) |
+| Méthode | Route                                          | Rôle                                                 |
+| ------- | ---------------------------------------------- | ---------------------------------------------------- |
+| `POST`  | `/api/collector/metrics`                       | Ingestion (header `X-Ingest-Token` requis)           |
+| `GET`   | `/api/collector/overview`                      | Dernière valeur de chaque métrique, par service      |
+| `GET`   | `/api/collector/history?service=&name=&limit=` | Série temporelle d'une métrique (défaut 50, max 200) |
 
 Le token est lu dans la variable d'environnement `INGEST_TOKEN`. Si elle n'est pas définie, l'ingestion répond `503`. La valeur `dev-ingest-token` n'est qu'un défaut local de `docker-compose.yml` : ne pas l'utiliser en production.
 
@@ -284,10 +284,20 @@ Le token est lu dans la variable d'environnement `INGEST_TOKEN`. Si elle n'est p
   "commitSha": "3f9a88e...",
   "pipelineRun": "123456",
   "metrics": [
-    { "name": "coverage.lines", "value": 87.4, "category": "tests", "unit": "%" },
+    {
+      "name": "coverage.lines",
+      "value": 87.4,
+      "category": "tests",
+      "unit": "%"
+    },
     { "name": "sonar.quality_gate", "value": 1, "category": "quality" },
     { "name": "npm_audit.critical", "value": 0, "category": "security" },
-    { "name": "k6.p95_ms", "value": 240, "category": "performance", "unit": "ms" }
+    {
+      "name": "k6.p95_ms",
+      "value": 240,
+      "category": "performance",
+      "unit": "ms"
+    }
   ]
 }
 ```
@@ -296,14 +306,14 @@ Limite : 500 métriques par requête. `category` vaut `quality`, `security`, `te
 
 ### Seuils par défaut
 
-| Métrique | ok | warning | critical |
-|----------|----|---------|----------|
-| `coverage.*` | ≥ 80 | ≥ 60 | < 60 |
-| `sonar.quality_gate` | = 1 | | autre |
-| `sonar.bugs`, `sonar.vulnerabilities`, `npm_audit.critical`, `trivy.critical`, `tests.failed` | = 0 | | > 0 |
-| `npm_audit.high`, `trivy.high` | = 0 | > 0 | |
-| `k6.p95_ms` | ≤ 500 | ≤ 1000 | > 1000 |
-| `k6.error_rate` | < 1 | < 5 | ≥ 5 |
+| Métrique                                                                                      | ok    | warning | critical |
+| --------------------------------------------------------------------------------------------- | ----- | ------- | -------- |
+| `coverage.*`                                                                                  | ≥ 80  | ≥ 60    | < 60     |
+| `sonar.quality_gate`                                                                          | = 1   |         | autre    |
+| `sonar.bugs`, `sonar.vulnerabilities`, `npm_audit.critical`, `trivy.critical`, `tests.failed` | = 0   |         | > 0      |
+| `npm_audit.high`, `trivy.high`                                                                | = 0   | > 0     |          |
+| `k6.p95_ms`                                                                                   | ≤ 500 | ≤ 1000  | > 1000   |
+| `k6.error_rate`                                                                               | < 1   | < 5     | ≥ 5      |
 
 Les autres métriques ont le statut `info`.
 

@@ -96,7 +96,7 @@ describe("POST /api/business/overview", () => {
   });
 
   it("returns 400 when churnRate is missing", async () => {
-    const { churnRate, ...body } = validBody;
+    const body = { ...validBody, churnRate: undefined };
     const res = await request(app).post("/api/business/overview").send(body);
     expect(res.status).toBe(400);
   });
