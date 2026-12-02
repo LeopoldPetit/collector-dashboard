@@ -61,7 +61,7 @@ describe("POST /api/devops/overview", () => {
   });
 
   it("returns 400 when leadTimeAvgDays is missing", async () => {
-    const { leadTimeAvgDays, ...body } = validBody;
+    const body = { ...validBody, leadTimeAvgDays: undefined };
     const res = await request(app).post("/api/devops/overview").send(body);
     expect(res.status).toBe(400);
   });

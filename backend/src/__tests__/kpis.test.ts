@@ -85,13 +85,13 @@ describe("POST /api/kpis/summary", () => {
   });
 
   it("returns 400 when metrics is missing", async () => {
-    const { metrics, ...body } = validBody;
+    const body = { ...validBody, metrics: undefined };
     const res = await request(app).post("/api/kpis/summary").send(body);
     expect(res.status).toBe(400);
   });
 
   it("returns 400 when globalStatus is missing", async () => {
-    const { globalStatus, ...body } = validBody;
+    const body = { ...validBody, globalStatus: undefined };
     const res = await request(app).post("/api/kpis/summary").send(body);
     expect(res.status).toBe(400);
   });
