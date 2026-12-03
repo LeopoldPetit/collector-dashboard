@@ -353,18 +353,26 @@ Les tests couvrent :
 
 ### Pre-commit hooks
 
+Installer Python 3 et [pipx](https://pipx.pypa.io/stable/installation/), puis :
+
 ```bash
-# Installer le virtualenv Python et les hooks
-python3 -m venv .venv
-source .venv/bin/activate   # Windows : .venv\Scripts\activate
-pip install -r requirements.txt
+# Installer pre-commit une fois, puis le hook à la racine de chaque clone
+pipx install pre-commit
 pre-commit install
 
 # Lancer manuellement sur tous les fichiers
 pre-commit run --all-files
 ```
 
-Hooks configurés : trailing whitespace · end-of-file · YAML check · ESLint · Prettier · TypeScript type check
+Le hook s'exécute automatiquement sur les fichiers indexés à chaque commit et
+bloque le commit en cas d'échec. Si un contrôle modifie un fichier, vérifier les
+corrections, les indexer avec `git add`, puis relancer le commit. L'installation
+du hook est à refaire dans chaque clone ; conserver l'installation de
+pre-commit utilisée pour installer le hook.
+
+Contrôles : espaces et fins de fichier, syntaxe YAML, taille des fichiers,
+marqueurs de conflit, clés privées et fins de ligne. Ils ne remplacent pas le
+lint, les tests ni les contrôles de la CI.
 
 ---
 
